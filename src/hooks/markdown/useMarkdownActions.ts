@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useEditor } from '@hooks/useEditor';
+import type { HeadingLevel } from '@/types/toolbar';
 
 // Markdown insertions shared by the toolbar buttons and their shortcuts, applied at the editor's selection
 export const useMarkdownActions = () => {
@@ -26,7 +27,7 @@ export const useMarkdownActions = () => {
     }, []);
 
     // Acciones de formato
-    const insertHeading = useCallback((level: 1 | 2 | 3 | 4 | 5 | 6, label: string) => {
+    const insertHeading = useCallback((level: HeadingLevel, label: string) => {
         insertMarkdown(`${'#'.repeat(level)} ${label}`);
     }, [insertMarkdown]);
 

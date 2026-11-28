@@ -21,3 +21,6 @@ export interface AlertItem extends AlertOptions {
     // Playing its exit animation, about to be removed
     isLeaving: boolean;
 }
+
+// Shows an alert and returns its id (to dismiss it early)
+export type Notify = (options: AlertOptions) => number;

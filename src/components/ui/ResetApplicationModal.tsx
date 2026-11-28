@@ -8,7 +8,7 @@ import { useEditor } from '@hooks/useEditor';
 import { useSettings } from '@hooks/useSettings';
 import { useTheme } from '@hooks/useTheme';
 import { useAlerts } from '@hooks/useAlerts';
-import { DEFAULT_THEME } from '@contexts/ThemeContext';
+import { DEFAULT_THEME } from '@constants/theme';
 import { storageErrorMessage } from '@utils/alertMessages';
 import type { FileSystemEntry } from '@/types/file';
 

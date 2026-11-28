@@ -6,11 +6,8 @@ import { useActiveFile } from '@hooks/useActiveFile';
 import { useEditor } from '@hooks/useEditor';
 import { useAlerts } from '@hooks/useAlerts';
 import { storageErrorMessage } from '@utils/alertMessages';
-import type { FileSystemEntry, TreeNode } from '@/types/file';
+import type { ConfirmAction, FileSystemEntry, TreeNode } from '@/types/file';
 import { TRASH_ID } from '@constants/fileSystem';
-
-// Permanent deletions wait for the user's confirmation
-export type ConfirmAction = { kind: 'empty' } | { kind: 'delete'; node: TreeNode };
 
 interface UseTrashActionsOptions {
     allEntries: FileSystemEntry[];

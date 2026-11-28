@@ -1,5 +1,5 @@
 import ConfirmModal from '@components/ui/ConfirmModal';
-import type { ConfirmAction } from '@hooks/files/useTrashActions';
+import type { ConfirmAction } from '@/types/file';
 
 interface ConfirmDeleteModalProps {
     action: ConfirmAction;

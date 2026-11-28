@@ -1,16 +1,6 @@
-import { FaGithub, FaBug, FaXTwitter } from 'react-icons/fa6';
 import Modal from '@components/Modal';
+import { ABOUT_LINKS, LICENSE_URL } from '@constants/about';
 import logoUrl from '@/assets/runeqi-logo-on-light.svg';
-
-const REPOSITORY_URL = 'https://github.com/malmorox/runeqi-md';
-const TWITTER_URL = 'https://x.com/runeqimd';
-const LICENSE_URL = 'https://www.apache.org/licenses/LICENSE-2.0';
-
-const LINKS = [
-    { label: 'Source code', href: REPOSITORY_URL, icon: FaGithub },
-    { label: 'Issue tracker', href: `${REPOSITORY_URL}/issues`, icon: FaBug },
-    { label: '@runeqimd', href: TWITTER_URL, icon: FaXTwitter },
-];
 
 interface AboutModalProps {
     onClose: () => void;
@@ -30,7 +20,7 @@ const AboutModal = ({ onClose }: AboutModalProps) => (
             </p>
 
             <ul className="about-links">
-                {LINKS.map(({ label, href, icon: Icon }) => (
+                {ABOUT_LINKS.map(({ label, href, icon: Icon }) => (
                     <li key={href}>
                         <a href={href} target="_blank" rel="noopener noreferrer" className="about-link about-link-with-icon">
                             <Icon size={15} aria-hidden />

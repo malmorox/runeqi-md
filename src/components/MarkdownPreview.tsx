@@ -9,7 +9,7 @@ import { useTheme } from "@hooks/useTheme";
 import { useSettings } from "@hooks/useSettings";
 import { useScrollSync } from "@hooks/useScrollSync";
 import { ChunkLineContext } from "@contexts/ChunkLineContext";
-import { markdownComponents } from "@constants/markdownComponents";
+import { markdownComponents } from "@components/markdownComponents";
 import { splitMarkdownChunks } from "@utils/markdownChunks";
 
 // Un trozo solo se vuelve a parsear y renderizar si cambia su texto o los plugins (el tema solo cambia estilos)

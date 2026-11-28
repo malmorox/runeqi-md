@@ -3,7 +3,7 @@ import { IoClose } from 'react-icons/io5';
 import { HiDocumentPlus, HiFolderPlus } from 'react-icons/hi2';
 import { FaPencilAlt, FaTrash } from 'react-icons/fa';
 import { RiImageAddFill } from "react-icons/ri";
-import { ACCEPTED_IMAGE_TYPES } from '@helpers/images';
+import { ACCEPTED_IMAGE_TYPES } from '@constants/fileSystem';
 
 interface FileExplorerToolbarProps {
     isBusy: boolean;

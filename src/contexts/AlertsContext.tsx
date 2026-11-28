@@ -1,9 +1,6 @@
 import { createContext, useCallback, useMemo, useState } from "react";
-import type { AlertItem, AlertOptions, AlertVariant } from "@/types/alert";
+import type { AlertItem, AlertOptions, AlertVariant, Notify } from "@/types/alert";
 import { ALERT_DURATIONS, ALERT_EXIT_MS, MAX_VISIBLE_ALERTS, MIN_ACTION_ALERT_DURATION } from "@constants/alerts";
-
-// Shows an alert and returns its id (to dismiss it early)
-type Notify = (options: AlertOptions) => number;
 
 type AlertsContextType = {
     success: Notify;

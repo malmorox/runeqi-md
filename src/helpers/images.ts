@@ -5,8 +5,6 @@ import type { FileSystemEntry } from '@/types/file';
 // Expected failures (unsupported format, too big): their message is meant to be shown to the user
 export class ImageImportError extends Error {}
 
-export const ACCEPTED_IMAGE_TYPES = Object.keys(IMAGE_EXTENSIONS).join(',');
-
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // Pasted images all arrive as "image.png": they get a timestamped name instead

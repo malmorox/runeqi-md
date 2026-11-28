@@ -1,4 +1,6 @@
-export const headingOptions: { label: string; level: 1 | 2 | 3 | 4 | 5 | 6 }[] = [
+import type { HeadingOption } from '@/types/toolbar';
+
+export const headingOptions: HeadingOption[] = [
     { label: 'Heading 1', level: 1 },
     { label: 'Heading 2', level: 2 },
     { label: 'Heading 3', level: 3 },

@@ -24,7 +24,7 @@ import { saveImage } from '@helpers/images';
 import { imageAlt, imageMarkdownPath } from '@utils/imagePaths';
 import { SHORTCUTS } from '@constants/shortcuts';
 import { formatShortcut } from '@utils/shortcuts';
-import type { ToolbarButton } from '@/types/toolbar';
+import type { HeadingLevel, ToolbarButton } from '@/types/toolbar';
 import type { ShortcutDefinition } from '@/types/shortcut';
 
 interface UseToolbarButtonsParams {
@@ -34,7 +34,7 @@ interface UseToolbarButtonsParams {
 export const useToolbarButtons = ({ closeDropdown }: UseToolbarButtonsParams): ToolbarButton[] => {
     const actions = useMarkdownActions();
 
-    const handleHeadingSelect = (level: 1 | 2 | 3 | 4 | 5 | 6, label: string) => {
+    const handleHeadingSelect = (level: HeadingLevel, label: string) => {
         actions.insertHeading(level, label);
         closeDropdown();
     };

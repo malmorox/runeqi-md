@@ -1,7 +1,6 @@
 import type { editor } from "monaco-editor";
+import type { ScrollAnchor } from "@/types/scrollSync";
 
-// Posición de scroll de cada panel en la que la misma línea del Markdown queda arriba del todo
-export type ScrollAnchor = { editor: number; preview: number };
 type Pane = keyof ScrollAnchor;
 
 // Bloques del preview con su línea en el documento: `data-line` es relativo al trozo (`data-chunk-line`) en el que se renderizó

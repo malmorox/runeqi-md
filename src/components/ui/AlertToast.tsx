@@ -1,15 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import type { IconType } from 'react-icons';
-import { HiCheckCircle, HiExclamationTriangle, HiInformationCircle, HiXCircle, HiXMark } from 'react-icons/hi2';
-import type { AlertItem, AlertVariant } from '@/types/alert';
-
-// The icon and the title (plus a hidden prefix for screen readers) tell the status too, not just the color
-const VARIANTS: Record<AlertVariant, { icon: IconType; label: string }> = {
-    success: { icon: HiCheckCircle, label: 'Success' },
-    error: { icon: HiXCircle, label: 'Error' },
-    warning: { icon: HiExclamationTriangle, label: 'Warning' },
-    info: { icon: HiInformationCircle, label: 'Info' },
-};
+import { HiXMark } from 'react-icons/hi2';
+import type { AlertItem } from '@/types/alert';
+import { ALERT_VARIANTS } from '@constants/alerts';
 
 interface AlertToastProps {
     alert: AlertItem;
@@ -35,7 +27,7 @@ const AlertToast = ({ alert, onDismiss }: AlertToastProps) => {
         };
     }, [isPaused, alert.isLeaving, onDismiss]);
 
-    const variant = VARIANTS[alert.variant];
+    const variant = ALERT_VARIANTS[alert.variant];
     const Icon = variant.icon;
     const action = alert.action;
 

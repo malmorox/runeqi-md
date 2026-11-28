@@ -1,22 +1,21 @@
 import React, { createContext, useCallback, useEffect, useState } from "react";
 import type { AppSettings } from "@/types/settings";
+import type { DeepPartial } from "@/types/utility";
 import { DEFAULT_SETTINGS } from "@constants/defaultSettings";
-
-type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
+import { SETTINGS_STORAGE_KEY } from "@constants/storageKeys";
+import { deepMerge } from "@utils/deepMerge";
 
 type SettingsContextType = {
     settings: AppSettings;
     updateSettings: (patch: DeepPartial<AppSettings>) => void;
     resetSettings: () => void;
-}
+};
 
 export const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
-const STORAGE_KEY = "markdown-editor-settings";
-
 function loadSettings(): AppSettings {
     try {
-        const stored = localStorage.getItem(STORAGE_KEY);
+        const stored = localStorage.getItem(SETTINGS_STORAGE_KEY);
         if (!stored) return DEFAULT_SETTINGS;
         return deepMerge(DEFAULT_SETTINGS, JSON.parse(stored) as DeepPartial<AppSettings>);
     } catch {
@@ -24,24 +23,11 @@ function loadSettings(): AppSettings {
     }
 }
 
-function deepMerge<T extends object>(base: T, override: DeepPartial<T>): T {
-    const result = { ...base };
-    for (const key in override) {
-        const val = override[key];
-        if (val && typeof val === "object" && !Array.isArray(val)) {
-            result[key] = deepMerge(base[key] as object, val as DeepPartial<object>) as T[typeof key];
-        } else if (val !== undefined) {
-            result[key] = val as T[typeof key];
-        }
-    }
-    return result;
-}
-
 export const SettingsProvider = ({ children }: { children: React.ReactNode }) => {
     const [settings, setSettings] = useState<AppSettings>(loadSettings);
 
     useEffect(() => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     }, [settings]);
 
     const updateSettings = useCallback((patch: DeepPartial<AppSettings>) => {
@@ -52,7 +38,7 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
     const resetSettings = useCallback(() => {
         const next = { ...DEFAULT_SETTINGS, privacy: settings.privacy };
         setSettings(next);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));
     }, [settings.privacy]);
 
     return (

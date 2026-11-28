@@ -12,6 +12,7 @@ export const IMAGE_EXTENSIONS: Record<string, string> = {
     'image/webp': 'webp',
     'image/svg+xml': 'svg',
 };
+export const ACCEPTED_IMAGE_TYPES = Object.keys(IMAGE_EXTENSIONS).join(',');
 export const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 
 // Markdown files imported from the computer

@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react';
 import { HiArrowUpTray } from 'react-icons/hi2';
-import { ACCEPTED_IMAGE_TYPES } from '@helpers/images';
+import { ACCEPTED_IMAGE_TYPES } from '@constants/fileSystem';
+import type { HeadingLevel, HeadingOption, InputField } from '@/types/toolbar';
 
 export const InputContent = ({ 
     fields, 
     onSubmit, 
     buttonText = "Insert" 
 }: { 
-    fields: { name: string; label: string; placeholder: string; defaultValue?: string }[];
+    fields: InputField[];
     onSubmit: (values: Record<string, string>) => void;
     buttonText?: string;
 }) => {
@@ -60,8 +61,8 @@ export const HeadingContent = ({
     options,
     onSelect
 }: {
-    options: { label: string; level: 1 | 2 | 3 | 4 | 5 | 6 }[];
-    onSelect: (level: 1 | 2 | 3 | 4 | 5 | 6, label: string) => void;
+    options: HeadingOption[];
+    onSelect: (level: HeadingLevel, label: string) => void;
 }) => {
     return (
         <div className="heading-options">
