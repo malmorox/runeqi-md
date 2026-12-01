@@ -1,0 +1,6 @@
+@layer components {
+    /* Follows the dropdown's corners (12px minus its border). `!important` because the library injects unlayered styles */
+    .emoji-selector-wrapper > .epr-main {
+        border-radius: 11px !important;
+    }
+}

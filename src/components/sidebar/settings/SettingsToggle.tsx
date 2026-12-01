@@ -1,3 +1,5 @@
+import Switch from '@components/ui/Switch';
+
 const SettingsToggle = ({
     label,
     checked,
@@ -7,13 +9,9 @@ const SettingsToggle = ({
     checked: boolean;
     onChange: (v: boolean) => void;
 }) => (
-    <label className="settings-toggle">
-        <input
-            type="checkbox"
-            checked={checked}
-            onChange={e => onChange(e.target.checked)}
-        />
+    <label className="settings-row">
         {label}
+        <Switch checked={checked} onChange={onChange} />
     </label>
 );
 

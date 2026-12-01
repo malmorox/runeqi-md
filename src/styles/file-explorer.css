@@ -1,9 +1,11 @@
 @layer components {
     .file-explorer {
-        @apply panel-overlay:left-0;
+        --panel-side: -1;
+
+        @apply border-r panel-overlay:left-0;
 
         &[data-dragging] {
-            @apply outline-2 -outline-offset-2 outline-dashed outline-sky-500;
+            @apply outline-2 -outline-offset-2 outline-dashed outline-sky-700;
         }
     }
 
@@ -11,21 +13,59 @@
         @apply flex-1 min-h-0 overflow-hidden;
     }
 
-    /* react-arborist's row wrapper. Rows come with `min-width: max-content` and grow with long names (horizontal
-       scroll): they're kept to the panel's width and the names are truncated instead */
-    .tree-row-wrapper {
-        @apply min-w-0!;
+    .file-explorer-actions {
+        @apply flex items-center gap-1;
     }
 
-    .tree-row {
-        @apply h-full min-w-0 box-border px-2 cursor-pointer text-sm leading-5 flex items-center gap-1;
+    /* react-arborist's row wrapper. Rows come with `min-width: max-content` and grow with long names (horizontal
+       scroll): they're kept to the panel's width and the names are truncated instead. They're absolutely positioned, so
+       the space around a row is padding here, and the row inside draws the focus ring */
+    .tree-row-wrapper {
+        @apply min-w-0! box-border px-2 py-px outline-none;
+    }
+
+    /* react-arborist sets the padding-left inline (the indent of the level): the left inset is a margin on the first child */
+    .tree-row,
+    .tree-row-editor {
+        @apply relative h-full min-w-0 box-border pr-2 rounded-md flex items-center gap-1.5 text-sm leading-5;
+
+        & > :first-child {
+            @apply ml-1.5;
+        }
 
         & > svg {
             @apply shrink-0;
         }
+    }
+
+    .tree-row {
+        @apply cursor-pointer transition-colors;
+
+        &:not([data-selected]) {
+            @apply hover:bg-panel-raised;
+        }
 
         &[data-selected] {
-            @apply bg-panel-hover;
+            @apply bg-panel-strong font-medium;
+
+            /* A border and not a background, so it stays in forced colors */
+            &::before {
+                content: "";
+                @apply absolute left-0 top-1/2 h-4 -translate-y-1/2 rounded-full border-l-3 border-sky-700;
+            }
+        }
+
+        &[data-drop-target],
+        .tree-row-wrapper:focus-visible & {
+            @apply outline-2 -outline-offset-2 outline-sky-700;
+        }
+    }
+
+    .tree-row-chevron {
+        @apply text-muted motion-safe:transition-transform;
+
+        &[data-open] {
+            @apply rotate-90;
         }
     }
 
@@ -33,16 +73,16 @@
         @apply w-3.5 shrink-0;
     }
 
+    .tree-row-icon {
+        @apply text-muted;
+    }
+
     .tree-row-name {
         @apply truncate;
     }
 
-    .tree-row-editor {
-        @apply h-full box-border px-2 flex items-center gap-1 text-sm leading-5;
-    }
-
     .tree-name-input {
-        @apply flex-1 min-w-0 bg-white text-black text-sm px-1 py-0.5 rounded outline-none border border-tree-input-border;
+        @apply flex-1 min-w-0 bg-white text-black text-sm px-1 py-0.5 rounded outline-none border border-tree-input-border focus:border-sky-700 focus:ring-1 focus:ring-sky-700;
     }
 
     .tree-name-extension {

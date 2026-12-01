@@ -20,6 +20,7 @@ const ConfirmDeleteModal = ({ action, onConfirm, onCancel }: ConfirmDeleteModalP
                 : `This will permanently delete "${action.node.name}". This can't be undone.`
         }
         confirmLabel={action.kind === 'empty' ? 'Empty Trash' : 'Delete'}
+        variant="danger"
         onConfirm={onConfirm}
         onCancel={onCancel}
     />

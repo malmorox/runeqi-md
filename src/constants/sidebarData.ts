@@ -1,8 +1,8 @@
 export const viewTitles: Record<string, string> = {
-    'main': 'MENU',
-    'cheatsheet': 'CHEATSHEET',
-    'shortcuts': 'KEYBOARD SHORTCUTS',
-    'theme': 'THEME',
-    'settings': 'SETTINGS',
-    'import-export': 'IMPORT/EXPORT'
+    'main': 'Menu',
+    'cheatsheet': 'Cheatsheet',
+    'shortcuts': 'Keyboard Shortcuts',
+    'theme': 'Theme',
+    'settings': 'Settings',
+    'import-export': 'Import/Export'
 };

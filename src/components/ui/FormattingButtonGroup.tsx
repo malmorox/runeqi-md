@@ -45,7 +45,10 @@ const FormattingButtonGroup = ({
 
         {buttons.map((button, index) => (
             <React.Fragment key={button.name}>
-                <div className="toolbar-button-slot">
+                <div
+                    className="toolbar-button-slot"
+                    data-dropdown-slot={button.type === 'dropdown' || undefined}
+                >
                     <ToolbarIconButton
                         icon={button.icon}
                         iconSize={button.iconSize}
