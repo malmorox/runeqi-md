@@ -1,14 +1,17 @@
+import { FaAngleRight } from 'react-icons/fa6';
 import type { MenuItem } from '@/types/sidebar';
 
 interface SidebarMenuItemProps {
     item: MenuItem;
     // Defaults to the item's own onClick
     onSelect?: () => void;
+    // Focuses the row when it appears
+    autoFocus?: boolean;
 }
 
 // Sidebar menu row: icon, label and description. Rows with an inline control (e.g. the theme switch)
 // aren't clickable themselves, since a button can't hold another one: the control is.
-const SidebarMenuItem = ({ item, onSelect = item.onClick }: SidebarMenuItemProps) => {
+const SidebarMenuItem = ({ item, onSelect = item.onClick, autoFocus }: SidebarMenuItemProps) => {
     // Spans instead of divs/paragraphs: a button can only hold phrasing content
     const content = (
         <>
@@ -24,9 +27,12 @@ const SidebarMenuItem = ({ item, onSelect = item.onClick }: SidebarMenuItemProps
                 )}
             </span>
             {item.inlineComponent && (
-                <span className="sidebar-item-icon">
+                <span className="sidebar-item-control">
                     {item.inlineComponent}
                 </span>
+            )}
+            {item.hasSubview && (
+                <FaAngleRight size={16} aria-hidden className="sidebar-item-chevron" />
             )}
         </>
     );
@@ -42,6 +48,7 @@ const SidebarMenuItem = ({ item, onSelect = item.onClick }: SidebarMenuItemProps
     return (
         <button
             type="button"
+            autoFocus={autoFocus}
             onClick={onSelect}
             disabled={item.disabled}
             className="sidebar-item"

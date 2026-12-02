@@ -8,7 +8,7 @@
     }
 
     .toolbar-icon-button {
-        @apply w-10 aspect-square p-2 rounded flex items-center justify-center transition-colors text-panel-strong cursor-pointer enabled:hover:bg-control-dark-active enabled:hover:text-white;
+        @apply w-10 aspect-square p-2 rounded-lg flex items-center justify-center transition-colors text-panel-strong cursor-pointer enabled:hover:bg-control-dark-active enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-sky-500;
 
         &:disabled {
             @apply text-control-dark-strong cursor-not-allowed opacity-50;
@@ -16,7 +16,7 @@
     }
 
     .toolbar-toggle-button {
-        @apply w-10 shrink-0 aspect-square p-2 rounded flex items-center justify-center transition-colors cursor-pointer text-panel-strong;
+        @apply w-10 shrink-0 aspect-square p-2 rounded-lg flex items-center justify-center transition-colors cursor-pointer text-panel-strong focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-sky-500;
 
         &:not([aria-pressed="true"]) {
             @apply hover:bg-control-dark-active;
@@ -40,16 +40,17 @@
     }
 
     .dropdown {
-        @apply absolute top-full left-0 mt-3 bg-surface-dark border border-panel-strong rounded-lg shadow-lg z-10;
+        @apply absolute top-full left-0 mt-3 bg-surface-dark border border-panel-strong rounded-xl shadow-lg z-10;
+        animation: fade-in 150ms ease-out;
     }
 
     .view-mode-switcher {
-        @apply relative inline-flex shrink-0 items-center rounded-md bg-editor-dark border border-control-dark p-0.5;
+        @apply relative inline-flex shrink-0 items-center rounded-lg bg-editor-dark border border-control-dark p-0.5;
     }
 
     /* The offsets match the w-8 segments */
     .view-mode-thumb {
-        @apply absolute top-0.5 left-0.5 h-7 w-8 rounded bg-control-dark-active shadow-sm transition-transform duration-200 motion-reduce:transition-none translate-x-0;
+        @apply absolute top-0.5 left-0.5 h-7 w-8 rounded-md bg-control-dark-active shadow-sm transition-transform duration-200 motion-reduce:transition-none translate-x-0;
 
         &[data-mode="split"] {
             @apply translate-x-8;
@@ -61,7 +62,7 @@
     }
 
     .view-mode-button {
-        @apply relative z-10 h-7 w-8 flex items-center justify-center rounded cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500;
+        @apply relative z-10 h-7 w-8 flex items-center justify-center rounded-md cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500;
 
         &[aria-pressed="true"] {
             @apply text-white;
@@ -74,7 +75,7 @@
 
     /* Shared by the name and its rename input, so switching between them doesn't change the size or move the text */
     .active-file-name {
-        @apply text-xl font-semibold text-center px-2 py-1 rounded;
+        @apply text-xl font-semibold text-center px-2 py-1 rounded-lg;
     }
 
     .active-file-name-editor {
@@ -90,7 +91,7 @@
     }
 
     .active-file-name-button {
-        @apply text-panel-strong hover:text-white hover:bg-control-dark-active transition-colors cursor-pointer truncate max-w-lg;
+        @apply text-panel-strong hover:text-white hover:bg-control-dark-active transition-colors cursor-pointer truncate max-w-lg focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-sky-500;
     }
 
     /* Toolbar dropdowns */
@@ -107,11 +108,11 @@
     }
 
     .dropdown-input {
-        @apply w-full px-2 py-1.5 text-sm text-app bg-white border border-on-dark rounded focus:outline-none focus:ring-2 focus:ring-sky-500;
+        @apply w-full px-2 py-1.5 text-sm text-app bg-white border border-on-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500;
     }
 
     .dropdown-submit {
-        @apply w-full bg-sky-500 text-white px-3 py-1.5 rounded text-sm hover:bg-sky-600 transition-colors cursor-pointer;
+        @apply w-full bg-sky-500 text-white px-3 py-1.5 rounded-lg text-sm hover:bg-sky-600 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
     }
 
     .dropdown-submit-spaced {
@@ -127,7 +128,7 @@
     }
 
     .dropdown-upload-button {
-        @apply w-full flex items-center justify-center gap-2 border border-control-dark-strong text-on-dark px-3 py-1.5 rounded text-sm hover:bg-control-dark-hover transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-wait;
+        @apply w-full flex items-center justify-center gap-2 border border-control-dark-strong text-on-dark px-3 py-1.5 rounded-lg text-sm hover:bg-control-dark-hover transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-wait focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
     }
 
     .dropdown-error {
@@ -143,7 +144,7 @@
     }
 
     .heading-option {
-        @apply w-full text-left text-on-dark px-3 py-1.5 rounded hover:bg-control-dark-hover cursor-pointer;
+        @apply w-full text-left whitespace-nowrap text-on-dark px-3 py-1.5 rounded-lg hover:bg-control-dark-hover cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500;
 
         &[data-level="1"] {
             @apply text-2xl font-bold;
@@ -187,11 +188,11 @@
     }
 
     .code-language-insert {
-        @apply flex-1 bg-sky-500 text-white px-3 py-2 rounded text-sm hover:bg-sky-600 transition-colors cursor-pointer;
+        @apply flex-1 bg-sky-500 text-white px-3 py-2 rounded-lg text-sm hover:bg-sky-600 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
     }
 
     .code-language-cancel {
-        @apply flex-1 bg-on-dark text-app px-3 py-2 rounded text-sm hover:bg-panel-hover transition-colors cursor-pointer;
+        @apply flex-1 bg-on-dark text-app px-3 py-2 rounded-lg text-sm hover:bg-panel-hover transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
     }
 
     .code-language-picker {
@@ -203,7 +204,7 @@
     }
 
     .code-language-option {
-        @apply aspect-square cursor-pointer flex items-center justify-center p-1 bg-white border border-panel-strong rounded hover:bg-tile-hover hover:border-tile-hover-border transition-all;
+        @apply aspect-square cursor-pointer flex items-center justify-center p-1 bg-white border border-panel-strong rounded-lg hover:bg-tile-hover hover:border-tile-hover-border transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
 
         & > svg {
             @apply text-control-dark-hover transition-transform;
@@ -221,7 +222,7 @@
     }
 
     .code-language-other {
-        @apply w-full px-3 py-1 text-sm font-medium text-sky-600 bg-sky-50 border border-sky-200 rounded hover:bg-sky-100 hover:border-sky-400 transition-colors cursor-pointer;
+        @apply w-full px-3 py-1 text-sm font-medium text-sky-600 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 hover:border-sky-400 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
     }
 
     .table-picker {

@@ -44,9 +44,14 @@ const FileTree = ({
             data={displayTreeData}
             openByDefault={false}
             ref={treeApiRef}
-            rowHeight={24}
+            rowHeight={30}
+            indent={16}
+            paddingTop={6}
+            paddingBottom={6}
             width="100%"
             height={height}
+            className="panel-scroll"
+            aria-label="Files"
             rowClassName="tree-row-wrapper"
             disableDrag={(data) => isSpecialFolderId(data.id)}
             onSelect={(nodes) => {

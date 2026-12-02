@@ -103,6 +103,7 @@ const FileExplorer = ({ isOpen, onClose }: FileExplorerProps) => {
     return (
         <aside
             {...dropHandlers}
+            aria-label="File explorer"
             data-dragging={isDraggingFiles || undefined}
             className="side-panel file-explorer"
         >

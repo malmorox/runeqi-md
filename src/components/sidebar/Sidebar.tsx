@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import { IoSettingsSharp } from "react-icons/io5";
-import { FaKeyboard, FaMarkdown, FaPalette } from 'react-icons/fa';
-import { FaCircleInfo } from "react-icons/fa6";
-import { IoIosSave, IoMdExit } from "react-icons/io";
+import { FaKeyboard, FaPalette } from 'react-icons/fa';
+import { FaArrowRotateLeft, FaCircleInfo, FaFloppyDisk, FaGear } from 'react-icons/fa6';
+import { IoBook } from 'react-icons/io5';
 import type { MenuView, MenuItem } from '@/types/sidebar';
-import SidebarHeader from '@components/sidebar/SidebarHeader';
-import SidebarContent from '@components/sidebar/SidebarContent';
+import SidebarPanel from '@components/sidebar/SidebarPanel';
 import ThemeSwitcher from '@components/ThemeSwitcher';
 import AboutModal from '@components/ui/AboutModal';
 import ResetApplicationModal from '@components/ui/ResetApplicationModal';
@@ -24,7 +22,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
     const mainMenuItems: MenuItem[] = [
         {
-            icon: FaMarkdown,
+            icon: IoBook,
             label: 'Markdown Cheatsheet',
             description: 'Markdown syntax at a glance.',
             view: 'cheatsheet',
@@ -38,7 +36,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             hasSubview: true
         },
         {
-            icon: IoIosSave,
+            icon: FaFloppyDisk,
             label: 'Import/Export',
             description: 'Import or export Markdown files.',
             view: 'import-export',
@@ -51,16 +49,17 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             inlineComponent: <ThemeSwitcher />
         },
         {
-            icon: IoSettingsSharp,
+            icon: FaGear,
             label: 'Settings',
             description: 'General application preferences.',
             view: 'settings',
             hasSubview: true
         },
         {
-            icon: IoMdExit,
+            icon: FaArrowRotateLeft,
             label: 'Reset application',
-            onClick: () => setIsResetOpen(true)
+            onClick: () => setIsResetOpen(true),
+            separated: true
         },
         {
             icon: FaCircleInfo,
@@ -69,30 +68,14 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         }
     ];
 
-    const handleMenuItemClick = (item: MenuItem) => {
-        if (item.hasSubview && item.view) {
-            setCurrentView(item.view);
-        } else if (item.onClick) {
-            item.onClick();
-        }
-    };
-
     return (
         <>
-            <aside className="side-panel sidebar">
-                {/* Header */}
-                <SidebarHeader
-                    currentView={currentView}
-                    onBack={() => setCurrentView('main')}
-                    onClose={onClose}
-                />
-                {/* Contenido */}
-                <SidebarContent
-                    currentView={currentView}
-                    mainMenuItems={mainMenuItems}
-                    onMenuItemClick={handleMenuItemClick}
-                />
-            </aside>
+            <SidebarPanel
+                currentView={currentView}
+                mainMenuItems={mainMenuItems}
+                onNavigate={setCurrentView}
+                onClose={onClose}
+            />
             {/* Outside the aside: on narrow windows the aside is fixed with its own z-index, which would hold the modals under it */}
             {isAboutOpen && <AboutModal onClose={() => setIsAboutOpen(false)} />}
             {isResetOpen && <ResetApplicationModal onClose={() => setIsResetOpen(false)} />}

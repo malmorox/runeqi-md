@@ -4,11 +4,11 @@
     }
 
     .settings-reset-button {
-        @apply w-full bg-panel-strong hover:bg-panel-hover rounded-md py-2 text-surface-dark font-medium transition-colors cursor-pointer;
+        @apply w-full bg-panel-strong hover:bg-panel-hover rounded-lg py-2 text-surface-dark font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-700;
     }
 
     .settings-section {
-        @apply bg-panel-raised rounded-md p-3 space-y-2;
+        @apply bg-panel-raised rounded-lg p-4 space-y-3;
     }
 
     .settings-section-title {
@@ -21,25 +21,47 @@
 
     .settings-row {
         @apply flex items-center justify-between gap-2 text-sm text-surface-dark;
+
+        /* The whole row turns the switch on and off */
+        &:has(.switch-input) {
+            @apply cursor-pointer;
+        }
     }
 
     .settings-select {
-        @apply px-1.5 py-0.5 text-sm rounded border border-editor-dark bg-panel-strong hover:bg-panel cursor-pointer;
+        @apply h-8 px-1.5 text-sm rounded-md border border-muted bg-panel hover:bg-panel-strong transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-700;
     }
 
     .settings-stepper {
-        @apply flex items-center rounded border border-editor-dark bg-panel-strong overflow-hidden;
+        @apply flex items-center h-8 rounded-md border border-muted bg-panel overflow-hidden;
     }
 
     .settings-stepper-button {
-        @apply px-1.5 self-stretch flex items-center cursor-pointer enabled:hover:bg-panel disabled:opacity-40 disabled:cursor-not-allowed;
+        @apply px-2 self-stretch flex items-center transition-colors cursor-pointer enabled:hover:bg-panel-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-700;
     }
 
     .settings-stepper-value {
-        @apply min-w-12 px-1 py-0.5 text-center tabular-nums border-x border-editor-dark;
+        @apply min-w-12 px-1 self-stretch flex items-center justify-center tabular-nums border-x border-muted;
     }
 
-    .settings-toggle {
-        @apply flex items-center gap-2 text-sm text-surface-dark cursor-pointer;
+    .switch {
+        @apply relative inline-flex shrink-0;
+    }
+
+    /* In forced colors the browser's own checkbox is shown instead: the thumb's and the track's colors are lost there */
+    .switch-input {
+        @apply appearance-none w-9 h-5 m-0 rounded-full border border-muted bg-panel transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-700 forced-colors:appearance-auto;
+
+        &:checked {
+            @apply border-sky-700 bg-sky-700;
+        }
+    }
+
+    .switch-thumb {
+        @apply absolute top-[3px] left-[3px] size-3.5 rounded-full bg-muted pointer-events-none transition-[translate,background-color] duration-150 motion-reduce:transition-colors forced-colors:hidden;
+
+        .switch-input:checked + & {
+            @apply translate-x-4 bg-white;
+        }
     }
 }

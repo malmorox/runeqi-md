@@ -1,7 +1,13 @@
 import type { CSSProperties } from 'react';
-import { HiChevronRight, HiChevronDown } from 'react-icons/hi2';
+import TreeNodeIcon from '@components/fileExplorer/TreeNodeIcon';
 import type { FileSystemEntryType } from '@/types/file';
 import { splitExtension } from '@utils/imagePaths';
+
+const INPUT_LABELS: Record<FileSystemEntryType, string> = {
+    file: 'File name',
+    folder: 'Folder name',
+    image: 'Image name',
+};
 
 interface TreeNodeNameInputProps {
     type: FileSystemEntryType;
@@ -13,7 +19,6 @@ interface TreeNodeNameInputProps {
 }
 
 const TreeNodeNameInput = ({ type, style, isOpen = false, defaultValue = '', onConfirm, onCancel }: TreeNodeNameInputProps) => {
-    const isFolder = type === 'folder';
     // Images keep their extension: only the base name is editable
     const { base, ext } = type === 'image' ? splitExtension(defaultValue) : { base: defaultValue, ext: '' };
 
@@ -28,15 +33,11 @@ const TreeNodeNameInput = ({ type, style, isOpen = false, defaultValue = '', onC
 
     return (
         <div style={style} className="tree-row-editor">
-            {isFolder ? (
-                isOpen ? <HiChevronDown size={14} /> : <HiChevronRight size={14} />
-            ) : (
-                <span className="tree-row-spacer" />
-            )}
+            <TreeNodeIcon type={type} isOpen={isOpen} />
             <input
                 autoFocus
                 defaultValue={base}
-                aria-label={ext ? `Image name (extension ${ext} is kept)` : undefined}
+                aria-label={ext ? `Image name (extension ${ext} is kept)` : INPUT_LABELS[type]}
                 onFocus={(e) => e.currentTarget.select()}
                 className="tree-name-input"
                 onBlur={(e) => confirm(e.currentTarget.value)}

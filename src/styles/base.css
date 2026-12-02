@@ -12,17 +12,35 @@
         @apply sr-only;
     }
 
-    /* Sidebar and file explorer */
+    /* Sidebar and file explorer. Each one sets `--panel-side`, the edge it comes in from: -1 left, 1 right.
+       A single keyframe with variables, so crossing the overlay width while open doesn't play the entry again. No fill
+       mode: a transform left on the panel would hold the fixed modals inside it */
     .side-panel {
-        @apply w-80 max-w-full h-full shrink-0 bg-panel text-surface-dark flex flex-col panel-overlay:fixed panel-overlay:inset-y-0 panel-overlay:z-50 panel-overlay:shadow-xl;
+        --panel-entry-distance: 8px;
+        --panel-entry-opacity: 0;
+
+        @apply w-80 max-w-full h-full shrink-0 bg-panel text-surface-dark border-panel-strong flex flex-col panel-overlay:fixed panel-overlay:inset-y-0 panel-overlay:z-50 panel-overlay:shadow-xl;
+        animation: panel-in 160ms ease-out;
+
+        @variant panel-overlay {
+            --panel-entry-distance: 100%;
+            --panel-entry-opacity: 1;
+
+            animation-duration: 200ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --panel-entry-distance: 0px;
+            --panel-entry-opacity: 0;
+        }
     }
 
     .panel-header {
-        @apply flex items-center h-12 px-3 gap-1 bg-panel-strong;
+        @apply flex items-center shrink-0 h-12 px-3 gap-1 bg-panel border-b border-panel-strong;
     }
 
     .panel-header-title {
-        @apply text-lg font-semibold flex-1;
+        @apply text-base font-semibold uppercase flex-1;
     }
 
     .panel-header-spacer {
@@ -30,11 +48,40 @@
     }
 
     .panel-icon-button {
-        @apply p-1 hover:bg-panel-hover rounded transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed;
+        @apply size-8 shrink-0 flex items-center justify-center rounded-md transition-colors cursor-pointer enabled:hover:bg-panel-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-700;
     }
 
     .panel-icon-button-muted {
         @apply text-editor-dark;
+    }
+
+    .panel-scroll {
+        --scrollbar-thumb: var(--color-muted);
+        --scrollbar-track: transparent;
+
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    /* Safari before 26.2: with `scrollbar-width: thin` it would ignore ::-webkit-scrollbar */
+    @supports not (scrollbar-color: auto) {
+        .panel-scroll {
+            scrollbar-width: auto;
+        }
+
+        .panel-scroll::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        .panel-scroll::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 5px;
+        }
+
+        .panel-scroll::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
     }
 
     /* Preview scrollbar: same look as Monaco's (size and slider colors of its light and dark themes), so the editor and
@@ -78,6 +125,19 @@
         .preview-scroll {
             scrollbar-color: var(--scrollbar-thumb) transparent;
         }
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes panel-in {
+    from {
+        opacity: var(--panel-entry-opacity);
+        translate: calc(var(--panel-side) * var(--panel-entry-distance));
     }
 }
 

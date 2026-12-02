@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FaFolder } from 'react-icons/fa6';
 import { SlOptions } from "react-icons/sl";
 import ToolbarToggleButton from '@components/ui/ToolbarToggleButton';
@@ -22,7 +22,6 @@ interface MarkdownToolbarProps {
 
 const Toolbar = ({ onSidebarToggle, isSidebarOpen, onExplorerToggle, isExplorerOpen }: MarkdownToolbarProps) => {
     const [openDropdown, setOpenDropdown] = useState<ShortcutId | null>(null);
-    const dropdownRef = useRef<HTMLDivElement>(null);
     const { editorInstance, undo, redo, canUndo, canRedo } = useEditor();
     const { viewMode } = useViewMode();
 
@@ -61,22 +60,26 @@ const Toolbar = ({ onSidebarToggle, isSidebarOpen, onExplorerToggle, isExplorerO
         return () => document.removeEventListener('keydown', handleEscape, true);
     }, [openDropdown, editorInstance]);
 
+    // A press outside closes the open dropdown. Captured on pointerdown so it still counts when Monaco stops the event
+    // or the browser skips the mouse events (disabled buttons). Dropdown slots are excluded: their own buttons
+    // toggle or switch the dropdown on click, so closing it first would make the same button reopen it
     useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setOpenDropdown(null);
-            }
+        if (!openDropdown) return;
+
+        const handlePressOutside = (event: PointerEvent) => {
+            if (event.target instanceof Element && event.target.closest('[data-dropdown-slot]')) return;
+            setOpenDropdown(null);
         };
 
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
+        document.addEventListener('pointerdown', handlePressOutside, true);
+        return () => document.removeEventListener('pointerdown', handlePressOutside, true);
+    }, [openDropdown]);
 
     return (
         // Columnas: explorador | botones de formato | nombre del archivo | vista | opciones.
         // Los botones ocupan siempre todo su ancho en una sola fila y el nombre se queda con el espacio que sobre:
         // se acorta con "..." e incluso desaparece antes de que nada se salga de la pantalla.
-        <div className="toolbar" ref={dropdownRef}>
+        <div className="toolbar">
             <ToolbarToggleButton
                 icon={FaFolder}
                 isActive={isExplorerOpen}

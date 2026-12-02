@@ -1,6 +1,6 @@
 @layer components {
     .app-shell {
-        @apply w-screen h-screen flex overflow-hidden;
+        @apply w-screen h-screen flex overflow-hidden bg-panel;
     }
 
     .app-main {

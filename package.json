@@ -14,7 +14,7 @@
     "@tailwindcss/vite": "^4.1.17",
     "dexie": "^4.4.5",
     "dexie-react-hooks": "^4.4.0",
-    "emoji-picker-react": "^4.16.1",
+    "frimousse": "^0.4.0",
     "katex": "^0.19.1",
     "mermaid": "^12.3.0",
     "mixpanel-browser": "^2.82.1",

@@ -1,23 +1,24 @@
+import { FaSun } from "react-icons/fa";
+import { HiMoon } from "react-icons/hi2";
 import { useTheme } from "@hooks/useTheme";
-import type { Theme } from "@/types/theme";
 
 export default function ThemeSwitcher() {
     const { theme, setTheme } = useTheme();
 
-    const isDark = theme === "dark";
-
-    const handleToggle = () => {
-        const nextTheme: Theme = isDark ? "light" : "dark";
-        setTheme(nextTheme);
-    };
-
     return (
-        <button
-            onClick={handleToggle}
-            aria-pressed={isDark}
-            className="theme-switch"
-        >
-            <span className="theme-switch-thumb" />
-        </button>
+        <span className="theme-switch">
+            <input
+                type="checkbox"
+                role="switch"
+                aria-label="Dark theme"
+                checked={theme === "dark"}
+                onChange={e => setTheme(e.target.checked ? "dark" : "light")}
+                className="theme-switch-input"
+            />
+            <span aria-hidden className="theme-switch-thumb">
+                <FaSun size={14} className="theme-switch-sun" />
+                <HiMoon size={14} className="theme-switch-moon" />
+            </span>
+        </span>
     );
 }

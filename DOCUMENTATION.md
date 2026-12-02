@@ -135,7 +135,8 @@ A collapsible panel (opened from the toolbar) showing a file/folder tree:
 - Creating a file or folder opens an inline text input in the tree to name it.
 - Folders expand/collapse by clicking anywhere on their row.
 - Clicking a file opens it in the editor; each open file keeps its own independent undo/redo history.
-- The currently open file is shown in bold in the tree; the most recently clicked node is highlighted.
+- The selected node has a gray background, a blue bar on its left edge and medium weight. It's the last one clicked, or the open file when there's no such selection.
+- Every row has an icon for its type: folder (open or closed), Markdown file, image, and the Images and Trash system folders. Folders also have a chevron.
 
 All file/folder data is persisted locally (see [Data persistence](#data-persistence)).
 

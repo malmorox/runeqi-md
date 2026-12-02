@@ -1,8 +1,7 @@
 import { useRef } from 'react';
+import { FaUpload } from 'react-icons/fa6';
+import { HiDocumentPlus, HiFolderPlus, HiPencil, HiTrash } from 'react-icons/hi2';
 import { IoClose } from 'react-icons/io5';
-import { HiDocumentPlus, HiFolderPlus } from 'react-icons/hi2';
-import { FaPencilAlt, FaTrash } from 'react-icons/fa';
-import { RiImageAddFill } from "react-icons/ri";
 import { ACCEPTED_IMAGE_TYPES } from '@constants/fileSystem';
 
 interface FileExplorerToolbarProps {
@@ -37,67 +36,81 @@ const FileExplorerToolbar = ({
 
     return (
         <div className="panel-header">
-            <button
-                onClick={onCreateFile}
-                disabled={isBusy}
-                className="panel-icon-button"
-                title="New file"
-            >
-                <HiDocumentPlus size={20} />
-            </button>
-            <button
-                onClick={onCreateFolder}
-                disabled={isBusy}
-                className="panel-icon-button"
-                title="New folder"
-            >
-                <HiFolderPlus size={20} />
-            </button>
-            {showUploadImages && (
+            <div role="group" aria-label="File actions" className="file-explorer-actions">
                 <button
-                    onClick={() => imageInputRef.current?.click()}
+                    type="button"
+                    onClick={onCreateFile}
                     disabled={isBusy}
                     className="panel-icon-button"
-                    title="Upload images"
+                    title="New file"
+                    aria-label="New file"
                 >
-                    <RiImageAddFill size={20} />
+                    <HiDocumentPlus size={20} aria-hidden />
                 </button>
-            )}
-            <input
-                ref={imageInputRef}
-                type="file"
-                accept={ACCEPTED_IMAGE_TYPES}
-                multiple
-                hidden
-                onChange={(e) => {
-                    onUploadImages(e.currentTarget.files);
-                    // Allows picking the same file again
-                    e.currentTarget.value = '';
-                }}
-            />
-            <button
-                onClick={onRename}
-                disabled={isBusy || !canRename}
-                className="panel-icon-button"
-                title="Rename selected"
-            >
-                <FaPencilAlt size={18} />
-            </button>
-            <button
-                onClick={onDelete}
-                disabled={isBusy || !hasSelection || !deleteLabel}
-                className="panel-icon-button"
-                title={deleteLabel ?? 'Delete selected'}
-            >
-                <FaTrash size={18} />
-            </button>
+                <button
+                    type="button"
+                    onClick={onCreateFolder}
+                    disabled={isBusy}
+                    className="panel-icon-button"
+                    title="New folder"
+                    aria-label="New folder"
+                >
+                    <HiFolderPlus size={20} aria-hidden />
+                </button>
+                {showUploadImages && (
+                    <button
+                        type="button"
+                        onClick={() => imageInputRef.current?.click()}
+                        disabled={isBusy}
+                        className="panel-icon-button"
+                        title="Upload images"
+                        aria-label="Upload images"
+                    >
+                        <FaUpload size={18} aria-hidden />
+                    </button>
+                )}
+                <input
+                    ref={imageInputRef}
+                    type="file"
+                    accept={ACCEPTED_IMAGE_TYPES}
+                    multiple
+                    hidden
+                    onChange={(e) => {
+                        onUploadImages(e.currentTarget.files);
+                        // Allows picking the same file again
+                        e.currentTarget.value = '';
+                    }}
+                />
+                <button
+                    type="button"
+                    onClick={onRename}
+                    disabled={isBusy || !canRename}
+                    className="panel-icon-button"
+                    title="Rename selected"
+                    aria-label="Rename selected"
+                >
+                    <HiPencil size={20} aria-hidden />
+                </button>
+                <button
+                    type="button"
+                    onClick={onDelete}
+                    disabled={isBusy || !hasSelection || !deleteLabel}
+                    className="panel-icon-button"
+                    title={deleteLabel ?? 'Delete selected'}
+                    aria-label={deleteLabel ?? 'Delete selected'}
+                >
+                    <HiTrash size={20} aria-hidden />
+                </button>
+            </div>
             <span className="panel-header-spacer" />
-            <button 
-                onClick={onClose} 
+            <button
+                type="button"
+                onClick={onClose}
                 className="panel-icon-button panel-icon-button-muted"
                 title="Close explorer"
+                aria-label="Close explorer"
             >
-                <IoClose size={25} />
+                <IoClose size={25} aria-hidden />
             </button>
         </div>
     );
