@@ -136,7 +136,7 @@ const MarkdownEditor = () => {
 
     return (
         <div
-            className="editor-pane"
+            className={`editor-pane ${theme === 'dark' ? 'dark' : ''}`}
             onPasteCapture={handlePaste}
             onDragOverCapture={handleDragOver}
             onDropCapture={handleDrop}

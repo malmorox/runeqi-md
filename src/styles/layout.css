@@ -36,8 +36,10 @@
         @apply w-2 cursor-col-resize bg-panel hover:bg-resize-light-hover dark:bg-surface-dark dark:hover:bg-resize-dark-hover;
     }
 
+    /* Gets the `dark` class with the dark theme. Painted with the editor color so the
+       sub-pixel gap Monaco leaves when the panel width is fractional doesn't show the workspace */
     .editor-pane {
-        @apply w-full h-full;
+        @apply w-full h-full bg-editor-light dark:bg-editor-dark;
     }
 
     /* Gets the `dark` class with the dark theme */
