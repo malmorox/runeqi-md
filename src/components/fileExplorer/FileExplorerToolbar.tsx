@@ -1,12 +1,7 @@
 import { useRef } from 'react';
-import {
-    HiOutlineArrowUpTray,
-    HiOutlineDocumentPlus,
-    HiOutlineFolderPlus,
-    HiOutlinePencilSquare,
-    HiOutlineTrash,
-    HiOutlineXMark
-} from 'react-icons/hi2';
+import { FaUpload } from 'react-icons/fa6';
+import { HiDocumentPlus, HiFolderPlus, HiPencil, HiTrash } from 'react-icons/hi2';
+import { IoClose } from 'react-icons/io5';
 import { ACCEPTED_IMAGE_TYPES } from '@constants/fileSystem';
 
 interface FileExplorerToolbarProps {
@@ -50,7 +45,7 @@ const FileExplorerToolbar = ({
                     title="New file"
                     aria-label="New file"
                 >
-                    <HiOutlineDocumentPlus size={18} aria-hidden />
+                    <HiDocumentPlus size={20} aria-hidden />
                 </button>
                 <button
                     type="button"
@@ -60,7 +55,7 @@ const FileExplorerToolbar = ({
                     title="New folder"
                     aria-label="New folder"
                 >
-                    <HiOutlineFolderPlus size={18} aria-hidden />
+                    <HiFolderPlus size={20} aria-hidden />
                 </button>
                 {showUploadImages && (
                     <button
@@ -71,7 +66,7 @@ const FileExplorerToolbar = ({
                         title="Upload images"
                         aria-label="Upload images"
                     >
-                        <HiOutlineArrowUpTray size={18} aria-hidden />
+                        <FaUpload size={18} aria-hidden />
                     </button>
                 )}
                 <input
@@ -94,7 +89,7 @@ const FileExplorerToolbar = ({
                     title="Rename selected"
                     aria-label="Rename selected"
                 >
-                    <HiOutlinePencilSquare size={18} aria-hidden />
+                    <HiPencil size={20} aria-hidden />
                 </button>
                 <button
                     type="button"
@@ -104,7 +99,7 @@ const FileExplorerToolbar = ({
                     title={deleteLabel ?? 'Delete selected'}
                     aria-label={deleteLabel ?? 'Delete selected'}
                 >
-                    <HiOutlineTrash size={18} aria-hidden />
+                    <HiTrash size={20} aria-hidden />
                 </button>
             </div>
             <span className="panel-header-spacer" />
@@ -115,7 +110,7 @@ const FileExplorerToolbar = ({
                 title="Close explorer"
                 aria-label="Close explorer"
             >
-                <HiOutlineXMark size={20} aria-hidden />
+                <IoClose size={25} aria-hidden />
             </button>
         </div>
     );

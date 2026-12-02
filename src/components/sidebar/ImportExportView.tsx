@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { HiOutlineArrowDownTray, HiOutlineArrowUpTray } from 'react-icons/hi2';
+import { FaDownload, FaUpload } from 'react-icons/fa6';
 import SidebarMenuItem from '@components/sidebar/SidebarMenuItem';
 import { ACCEPTED_MARKDOWN_TYPES, exportMarkdown, importMarkdownFiles, markdownFileName } from '@helpers/markdownFiles';
 import { useMarkdown } from '@hooks/useMarkdown';
@@ -94,7 +94,7 @@ const ImportExportView = () => {
         <div className="sidebar-view">
             <SidebarMenuItem
                 item={{
-                    icon: HiOutlineArrowUpTray,
+                    icon: FaUpload,
                     label: 'Import Markdown',
                     description: 'Add .md files from your computer to the root folder.',
                     onClick: () => fileInputRef.current?.click(),
@@ -118,7 +118,7 @@ const ImportExportView = () => {
 
             <SidebarMenuItem
                 item={{
-                    icon: HiOutlineArrowDownTray,
+                    icon: FaDownload,
                     label: 'Export as Markdown',
                     description: exportDescription,
                     onClick: handleExport,

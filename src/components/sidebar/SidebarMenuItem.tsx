@@ -1,4 +1,4 @@
-import { HiChevronRight } from 'react-icons/hi2';
+import { FaAngleRight } from 'react-icons/fa6';
 import type { MenuItem } from '@/types/sidebar';
 
 interface SidebarMenuItemProps {
@@ -32,7 +32,7 @@ const SidebarMenuItem = ({ item, onSelect = item.onClick, autoFocus }: SidebarMe
                 </span>
             )}
             {item.hasSubview && (
-                <HiChevronRight size={16} aria-hidden className="sidebar-item-chevron" />
+                <FaAngleRight size={16} aria-hidden className="sidebar-item-chevron" />
             )}
         </>
     );

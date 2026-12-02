@@ -40,7 +40,7 @@
     }
 
     .panel-header-title {
-        @apply text-base font-semibold flex-1;
+        @apply text-base font-semibold uppercase flex-1;
     }
 
     .panel-header-spacer {

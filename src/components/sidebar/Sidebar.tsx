@@ -1,13 +1,7 @@
 import { useState } from 'react';
-import {
-    HiOutlineArrowPath,
-    HiOutlineArrowsUpDown,
-    HiOutlineBookOpen,
-    HiOutlineCog6Tooth,
-    HiOutlineCommandLine,
-    HiOutlineInformationCircle,
-    HiOutlineSwatch
-} from 'react-icons/hi2';
+import { FaKeyboard, FaPalette } from 'react-icons/fa';
+import { FaArrowRotateLeft, FaCircleInfo, FaFloppyDisk, FaGear } from 'react-icons/fa6';
+import { IoBook } from 'react-icons/io5';
 import type { MenuView, MenuItem } from '@/types/sidebar';
 import SidebarPanel from '@components/sidebar/SidebarPanel';
 import ThemeSwitcher from '@components/ThemeSwitcher';
@@ -28,47 +22,47 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
     const mainMenuItems: MenuItem[] = [
         {
-            icon: HiOutlineBookOpen,
+            icon: IoBook,
             label: 'Markdown Cheatsheet',
             description: 'Markdown syntax at a glance.',
             view: 'cheatsheet',
             hasSubview: true
         },
         {
-            icon: HiOutlineCommandLine,
+            icon: FaKeyboard,
             label: 'Keyboard Shortcuts',
             description: 'View all available shortcuts.',
             view: 'shortcuts',
             hasSubview: true
         },
         {
-            icon: HiOutlineArrowsUpDown,
+            icon: FaFloppyDisk,
             label: 'Import/Export',
             description: 'Import or export Markdown files.',
             view: 'import-export',
             hasSubview: true
         },
         {
-            icon: HiOutlineSwatch,
+            icon: FaPalette,
             label: 'Theme',
             description: 'Switch between light and dark mode.',
             inlineComponent: <ThemeSwitcher />
         },
         {
-            icon: HiOutlineCog6Tooth,
+            icon: FaGear,
             label: 'Settings',
             description: 'General application preferences.',
             view: 'settings',
             hasSubview: true
         },
         {
-            icon: HiOutlineArrowPath,
+            icon: FaArrowRotateLeft,
             label: 'Reset application',
             onClick: () => setIsResetOpen(true),
             separated: true
         },
         {
-            icon: HiOutlineInformationCircle,
+            icon: FaCircleInfo,
             label: 'About RuneQi',
             onClick: () => setIsAboutOpen(true)
         }

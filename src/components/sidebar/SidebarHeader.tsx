@@ -1,4 +1,5 @@
-import { HiChevronLeft, HiOutlineXMark } from 'react-icons/hi2';
+import { FaAngleLeft } from 'react-icons/fa6';
+import { IoClose } from 'react-icons/io5';
 import type { MenuView } from '@/types/sidebar';
 import { viewTitles } from '@constants/sidebarData';
 
@@ -21,7 +22,7 @@ const SidebarHeader = ({ currentView, autoFocusBack, onBack, onClose }: SidebarH
                 title="Back to menu"
                 aria-label="Back to menu"
             >
-                <HiChevronLeft size={20} aria-hidden />
+                <FaAngleLeft size={20} aria-hidden />
             </button>
         )}
         <h2 className="panel-header-title">
@@ -34,7 +35,7 @@ const SidebarHeader = ({ currentView, autoFocusBack, onBack, onClose }: SidebarH
             title="Close sidebar"
             aria-label="Close sidebar"
         >
-            <HiOutlineXMark size={20} aria-hidden />
+            <IoClose size={25} aria-hidden />
         </button>
     </div>
 );
