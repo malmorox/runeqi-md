@@ -1,6 +1,39 @@
 @layer components {
-    /* Follows the dropdown's corners (12px minus its border). `!important` because the library injects unlayered styles */
-    .emoji-selector-wrapper > .epr-main {
-        border-radius: 11px !important;
+    /* Inner corners follow the dropdown's rounded-xl minus its 1px border */
+    .emoji-picker {
+        @apply flex flex-col w-fit h-[368px] rounded-[11px] overflow-hidden;
+    }
+
+    .emoji-picker-search {
+        @apply m-2 px-2 py-1.5 text-sm text-app bg-white border border-on-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500;
+    }
+
+    .emoji-picker-viewport {
+        @apply relative flex-1 overflow-y-auto;
+    }
+
+    .emoji-picker-loading,
+    .emoji-picker-empty {
+        @apply absolute inset-0 flex items-center justify-center text-sm text-on-dark-subtle;
+    }
+
+    .emoji-picker-list {
+        @apply pb-1.5;
+    }
+
+    .emoji-picker-category {
+        @apply bg-surface-dark px-3 pt-3 pb-1.5 text-xs font-medium text-on-dark;
+    }
+
+    .emoji-picker-row {
+        @apply px-1.5 scroll-my-1.5;
+    }
+
+    .emoji-picker-emoji {
+        @apply flex size-8 items-center justify-center rounded-md text-lg cursor-pointer;
+
+        &[data-active] {
+            @apply bg-control-dark-hover;
+        }
     }
 }
