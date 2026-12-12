@@ -1,16 +1,9 @@
-import { createContext, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { editor } from "monaco-editor";
 import { useSettings } from "@hooks/useSettings";
 import { buildScrollAnchors, mapScroll } from "@utils/scrollSync";
 import type { ScrollAnchor } from "@/types/scrollSync";
-
-type ScrollSyncContextType = {
-    registerEditor: (codeEditor: editor.IStandaloneCodeEditor) => void;
-    registerPreview: (element: HTMLElement | null) => (() => void) | undefined;
-    invalidateAnchors: () => void;
-};
-
-export const ScrollSyncContext = createContext<ScrollSyncContextType | undefined>(undefined);
+import { ScrollSyncContext } from "@contexts/ScrollSyncContext";
 
 // Diferencia (px) por debajo de la cual un evento de scroll es el eco de un scroll aplicado por código
 const ECHO_TOLERANCE = 1;

@@ -187,7 +187,7 @@ The **Upload image** button in the toolbar's image dropdown keeps its own inline
 
 ```
 main.tsx
-└── AlertsProvider                 state + API (contexts/AlertsContext.tsx)
+└── AlertsProvider                 state + API (contexts/AlertsProvider.tsx)
     └── ... App
         └── DesktopLayout
             ├── (any component)    useAlerts() → alerts.success(...)
@@ -199,7 +199,8 @@ main.tsx
 |---|---|
 | [`src/types/alert.ts`](../src/types/alert.ts) | `AlertVariant`, `AlertOptions`, `AlertAction`, `AlertItem`. |
 | [`src/constants/alerts.ts`](../src/constants/alerts.ts) | Durations, limit of visible alerts, exit animation length, rejections listed. |
-| [`src/contexts/AlertsContext.tsx`](../src/contexts/AlertsContext.tsx) | `AlertsProvider`: the list of alerts, adding (with de-duplication and the limit) and dismissing (exit animation, then removal). |
+| [`src/contexts/AlertsContext.ts`](../src/contexts/AlertsContext.ts) | `AlertsContextType`, `AlertsContext` and `AlertListContext`. |
+| [`src/contexts/AlertsProvider.tsx`](../src/contexts/AlertsProvider.tsx) | `AlertsProvider`: the list of alerts, adding (with de-duplication and the limit) and dismissing (exit animation, then removal). |
 | [`src/hooks/useAlerts.ts`](../src/hooks/useAlerts.ts) | `useAlerts()` to raise alerts, `useAlertList()` to read the visible ones. |
 | [`src/components/Alerts.tsx`](../src/components/Alerts.tsx) | The fixed stack in the corner, rendered once in `DesktopLayout`. |
 | [`src/components/ui/AlertToast.tsx`](../src/components/ui/AlertToast.tsx) | A single alert: variant styles, timer with pause, close and action buttons, timer bar. |
@@ -219,7 +220,7 @@ main.tsx
 
 1. Add it to `AlertVariant` in `src/types/alert.ts`.
 2. TypeScript then points at what's missing: its duration in `ALERT_DURATIONS` and its icon/colors in `VARIANTS` (`AlertToast.tsx`).
-3. Add its method to `AlertsContextType` and the `api` object in `AlertsContext.tsx`.
+3. Add its method to `AlertsContextType` (`AlertsContext.ts`) and the `api` object (`AlertsProvider.tsx`).
 4. Document it in [Variants](#variants).
 
 ## Accessibility

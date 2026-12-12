@@ -1,11 +1,5 @@
-import { createContext, useState } from "react";
-
-type ActiveFileContextType = {
-    activeFileId: string | null;
-    setActiveFileId: (id: string | null) => void;
-};
-
-export const ActiveFileContext = createContext<ActiveFileContextType | undefined>(undefined);
+import { useState } from "react";
+import { ActiveFileContext } from "@contexts/ActiveFileContext";
 
 export const ActiveFileProvider = ({ children }: { children: React.ReactNode }) => {
     const [activeFileId, setActiveFileId] = useState<string | null>(null);

@@ -1,18 +1,7 @@
-import { createContext, useCallback, useMemo, useState } from "react";
-import type { AlertItem, AlertOptions, AlertVariant, Notify } from "@/types/alert";
+import { useCallback, useMemo, useState } from "react";
+import type { AlertItem, AlertOptions, AlertVariant } from "@/types/alert";
 import { ALERT_DURATIONS, ALERT_EXIT_MS, MAX_VISIBLE_ALERTS, MIN_ACTION_ALERT_DURATION } from "@constants/alerts";
-
-type AlertsContextType = {
-    success: Notify;
-    error: Notify;
-    warning: Notify;
-    info: Notify;
-    dismiss: (id: number) => void;
-};
-
-export const AlertsContext = createContext<AlertsContextType | undefined>(undefined);
-// The visible alerts have their own context: components that only raise alerts don't re-render when the list changes
-export const AlertListContext = createContext<AlertItem[] | undefined>(undefined);
+import { AlertsContext, AlertListContext, type AlertsContextType } from "@contexts/AlertsContext";
 
 let nextAlertId = 0;
 

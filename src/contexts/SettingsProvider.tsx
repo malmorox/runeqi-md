@@ -1,17 +1,10 @@
-import React, { createContext, useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import type { AppSettings } from "@/types/settings";
 import type { DeepPartial } from "@/types/utility";
 import { DEFAULT_SETTINGS } from "@constants/defaultSettings";
 import { SETTINGS_STORAGE_KEY } from "@constants/storageKeys";
 import { deepMerge } from "@utils/deepMerge";
-
-type SettingsContextType = {
-    settings: AppSettings;
-    updateSettings: (patch: DeepPartial<AppSettings>) => void;
-    resetSettings: () => void;
-};
-
-export const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
+import { SettingsContext } from "@contexts/SettingsContext";
 
 function loadSettings(): AppSettings {
     try {

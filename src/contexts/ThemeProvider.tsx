@@ -1,14 +1,8 @@
-import { createContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Theme } from "@/types/theme";
 import { DEFAULT_THEME } from "@constants/theme";
 import { THEME_STORAGE_KEY } from "@constants/storageKeys";
-
-type ThemeContextType = {
-    theme: Theme;
-    setTheme: (t: Theme) => void;
-};
-
-export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+import { ThemeContext } from "@contexts/ThemeContext";
 
 const isTheme = (value: unknown): value is Theme => value === "dark" || value === "light";
 

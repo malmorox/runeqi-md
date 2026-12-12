@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { MarkdownProvider } from "@contexts/MarkdownContext";
-import { SettingsProvider } from "@contexts/SettingsContext";
-import { EditorProvider } from "@contexts/EditorContext";
-import { ThemeProvider } from "@contexts/ThemeContext";
-import { ViewModeProvider } from "@contexts/ViewModeContext";
-import { ActiveFileProvider } from "@contexts/ActiveFileContext";
-import { AlertsProvider } from "@contexts/AlertsContext";
+import { MarkdownProvider } from "@contexts/MarkdownProvider";
+import { SettingsProvider } from "@contexts/SettingsProvider";
+import { EditorProvider } from "@contexts/EditorProvider";
+import { ThemeProvider } from "@contexts/ThemeProvider";
+import { ViewModeProvider } from "@contexts/ViewModeProvider";
+import { ActiveFileProvider } from "@contexts/ActiveFileProvider";
+import { AlertsProvider } from "@contexts/AlertsProvider";
 import App from './App.tsx'
 import '@utils/monaco'
 import './index.css'
