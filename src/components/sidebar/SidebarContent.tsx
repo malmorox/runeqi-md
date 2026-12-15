@@ -58,9 +58,9 @@ const SidebarContent = ({
         }
     };
 
-    // The key mounts a new page per view, so each one starts scrolled to the top and plays its entry
+    // The key mounts a new page per view, so each one starts scrolled to the top
     return (
-        <div key={currentView} className="sidebar-page panel-scroll" data-direction={direction ?? undefined}>
+        <div key={currentView} className="sidebar-page panel-scroll">
             {renderView()}
         </div>
     );

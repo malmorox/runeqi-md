@@ -12,27 +12,9 @@
         @apply sr-only;
     }
 
-    /* Sidebar and file explorer. Each one sets `--panel-side`, the edge it comes in from: -1 left, 1 right.
-       A single keyframe with variables, so crossing the overlay width while open doesn't play the entry again. No fill
-       mode: a transform left on the panel would hold the fixed modals inside it */
+    /* Shared panel of the sidebar and the file explorer */
     .side-panel {
-        --panel-entry-distance: 8px;
-        --panel-entry-opacity: 0;
-
         @apply w-80 max-w-full h-full shrink-0 bg-panel text-surface-dark border-panel-strong flex flex-col panel-overlay:fixed panel-overlay:inset-y-0 panel-overlay:z-50 panel-overlay:shadow-xl;
-        animation: panel-in 160ms ease-out;
-
-        @variant panel-overlay {
-            --panel-entry-distance: 100%;
-            --panel-entry-opacity: 1;
-
-            animation-duration: 200ms;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            --panel-entry-distance: 0px;
-            --panel-entry-opacity: 0;
-        }
     }
 
     .panel-header {
@@ -131,13 +113,6 @@
 @keyframes fade-in {
     from {
         opacity: 0;
-    }
-}
-
-@keyframes panel-in {
-    from {
-        opacity: var(--panel-entry-opacity);
-        translate: calc(var(--panel-side) * var(--panel-entry-distance));
     }
 }
 

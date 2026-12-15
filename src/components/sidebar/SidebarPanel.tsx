@@ -10,8 +10,8 @@ interface SidebarPanelProps {
     onClose: () => void;
 }
 
-// The open sidebar. It's mounted on every opening, so the last view shows again without moving the focus or animating:
-// both only happen on the navigations made since then
+// The open sidebar. It's mounted on every opening, so the last view shows again without moving the focus: that only
+// happens on the navigations made since then
 const SidebarPanel = ({ currentView, mainMenuItems, onNavigate, onClose }: SidebarPanelProps) => {
     const [previousView, setPreviousView] = useState<MenuView | null>(null);
 
