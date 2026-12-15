@@ -1,9 +1,9 @@
 import type { MarkdownChunk } from '@/types/markdown';
 
 const BLANK = /^\s*$/;
-const FENCE = /^\s*(`{3,}|~{3,})/;
+export const FENCE = /^\s*(`{3,}|~{3,})/;
 // Formula block of remark-math: $$ on its own line works like a code fence (a `$` after it makes it an inline formula)
-const MATH_FENCE = /^\s*(\${2,})[^$]*$/;
+export const MATH_FENCE = /^\s*(\${2,})[^$]*$/;
 const INDENTED = /^[ \t]/;
 const LIST_ITEM = /^ {0,3}([-*+]|\d{1,9}[.)])(\s|$)/;
 const INLINE_CODE = /`+[^`]*`+/g;

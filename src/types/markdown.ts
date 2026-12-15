@@ -6,3 +6,11 @@ export type MarkdownChunk = {
     line: number;
     source: string;
 };
+
+// Encabezado ATX del documento (`#` a `######`)
+export type DocumentHeading = {
+    level: 1 | 2 | 3 | 4 | 5 | 6;
+    text: string;
+    // Línea (1-based) del documento, la misma numeración que Monaco
+    line: number;
+};

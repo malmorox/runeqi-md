@@ -4,7 +4,7 @@ import type { ScrollAnchor } from "@/types/scrollSync";
 type Pane = keyof ScrollAnchor;
 
 // Bloques del preview con su línea en el documento: `data-line` es relativo al trozo (`data-chunk-line`) en el que se renderizó
-function* sourceLineElements(preview: HTMLElement) {
+function* sourceLineElements(preview: ParentNode) {
     for (const chunk of preview.querySelectorAll<HTMLElement>("[data-chunk-line]")) {
         const offset = Number(chunk.dataset.chunkLine) - 1;
         for (const element of chunk.querySelectorAll<HTMLElement>("[data-line]")) {
@@ -52,4 +52,12 @@ export function mapScroll(anchors: ScrollAnchor[], value: number, from: Pane, to
     const span = end[from] - start[from];
     const progress = span > 0 ? Math.min(1, Math.max(0, (value - start[from]) / span)) : 0;
     return start[to] + progress * (end[to] - start[to]);
+}
+
+// Primer bloque del preview que empieza en la línea `line` del documento y cumple `selector`
+export function findPreviewLineElement(root: ParentNode, line: number, selector: string): HTMLElement | null {
+    for (const { line: elementLine, element } of sourceLineElements(root)) {
+        if (elementLine === line && element.matches(selector)) return element;
+    }
+    return null;
 }
