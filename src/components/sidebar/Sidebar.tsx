@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FaKeyboard, FaPalette } from 'react-icons/fa';
 import { FaArrowRotateLeft, FaCircleInfo, FaFloppyDisk, FaGear } from 'react-icons/fa6';
 import { IoBook } from 'react-icons/io5';
+import { MdToc } from 'react-icons/md';
 import type { MenuView, MenuItem } from '@/types/sidebar';
 import SidebarPanel from '@components/sidebar/SidebarPanel';
 import ThemeSwitcher from '@components/ThemeSwitcher';
@@ -21,6 +22,13 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
     if (!isOpen) return null;
 
     const mainMenuItems: MenuItem[] = [
+        {
+            icon: MdToc,
+            label: 'Table of Contents',
+            description: 'Jump to any heading of the current file.',
+            view: 'toc',
+            hasSubview: true
+        },
         {
             icon: IoBook,
             label: 'Markdown Cheatsheet',

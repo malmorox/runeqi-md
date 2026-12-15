@@ -1,7 +1,5 @@
 @layer components {
     .file-explorer {
-        --panel-side: -1;
-
         @apply border-r panel-overlay:left-0;
 
         &[data-dragging] {

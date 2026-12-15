@@ -3,6 +3,7 @@ import type { MenuItem, MenuView, ViewDirection } from '@/types/sidebar';
 import SidebarMenuItem from '@components/sidebar/SidebarMenuItem';
 import ImportExportView from '@components/sidebar/ImportExportView';
 import ShortcutsView from '@components/sidebar/ShortcutsView';
+import TableOfContentsView from '@components/sidebar/TableOfContentsView';
 import CheatsheetView from '@components/sidebar/CheatsheetView';
 import SettingsView from '@components/sidebar/settings/SettingsView';
 
@@ -40,6 +41,9 @@ const SidebarContent = ({
                     </div>
                 );
 
+            case 'toc':
+                return <TableOfContentsView />;
+
             case 'cheatsheet':
                 return <CheatsheetView />;
 
@@ -54,9 +58,9 @@ const SidebarContent = ({
         }
     };
 
-    // The key mounts a new page per view, so each one starts scrolled to the top and plays its entry
+    // The key mounts a new page per view, so each one starts scrolled to the top
     return (
-        <div key={currentView} className="sidebar-page panel-scroll" data-direction={direction ?? undefined}>
+        <div key={currentView} className="sidebar-page panel-scroll">
             {renderView()}
         </div>
     );
