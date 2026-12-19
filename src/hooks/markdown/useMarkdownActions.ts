@@ -1,10 +1,11 @@
 import { useCallback } from 'react';
 import { useEditor } from '@hooks/useEditor';
+import { tablePrefix } from '@utils/tablePrefix';
 import type { HeadingLevel } from '@/types/toolbar';
 
 // Markdown insertions shared by the toolbar buttons and their shortcuts, applied at the editor's selection
 export const useMarkdownActions = () => {
-    const { insertMarkdown, wrapSelection } = useEditor();
+    const { editorInstance, insertMarkdown, wrapSelection } = useEditor();
 
     // Función para generar tablas
     const generateTable = useCallback((rows: number, cols: number) => {
@@ -89,9 +90,13 @@ export const useMarkdownActions = () => {
 
     // Tabla
     const insertTable = useCallback((rows: number = 3, cols: number = 3) => {
-        const table = generateTable(rows, cols);
-        insertMarkdown(table);
-    }, [insertMarkdown, generateTable]);
+        const model = editorInstance?.getModel();
+        const selection = editorInstance?.getSelection();
+        if (!model || !selection) return;
+
+        const prefix = tablePrefix(model, selection.getStartPosition());
+        insertMarkdown(prefix + generateTable(rows, cols));
+    }, [editorInstance, insertMarkdown, generateTable]);
 
     // Emoji
     const insertEmoji = useCallback((emoji: string) => {
