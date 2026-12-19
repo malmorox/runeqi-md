@@ -8,7 +8,12 @@ import MathFormula from "@components/ui/MathFormula";
 type HastElement = NonNullable<ExtraProps["node"]>;
 type HastChild = HastElement["children"][number];
 
-const LANGUAGE_CLASS = /language-(\w+)/;
+const LANGUAGE_CLASS = /(?:^|\s)language-(\S+)/;
+const PRISM_ALIASES = new Map([
+    ["c++", "cpp"],
+    ["c#", "csharp"],
+    ["objective-c", "objectivec"],
+]);
 
 // Texto plano de un nodo (un bloque con HTML embebido puede traer elementos anidados)
 const getNodeText = (node: HastChild): string => {
@@ -155,7 +160,10 @@ export const markdownComponents: Components = {
         );
         if (!codeNode) return <pre data-line={sourceLine(node)}>{children}</pre>;
 
-        const language = LANGUAGE_CLASS.exec(String(codeNode.properties.className ?? ""))?.[1];
+        const classes = codeNode.properties.className;
+        const className = Array.isArray(classes) ? classes.join(" ") : String(classes ?? "");
+        const name = LANGUAGE_CLASS.exec(className)?.[1];
+        const language = name && (PRISM_ALIASES.get(name.toLowerCase()) ?? name);
         // Solo se quita el salto de línea final que añade el parser, para conservar la sangría de la primera línea
         const content = getNodeText(codeNode).replace(/\n$/, "");
         if (!content.trim()) return null;
