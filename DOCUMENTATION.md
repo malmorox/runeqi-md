@@ -74,14 +74,13 @@ Every toolbar button has a Ctrl+Shift keyboard shortcut that works while the edi
 | Italic | Ctrl+Shift+I | | Ordered list | Ctrl+Shift+O |
 | Strikethrough | Ctrl+Shift+S | | Task list | Ctrl+Shift+X |
 | Blockquote | Ctrl+Shift+Q | | Code block | Ctrl+Shift+C |
-| Inline code | Ctrl+Shift+K | | Table | Ctrl+Shift+T |
-| | | | Image | Ctrl+Shift+M |
+| Inline code | Ctrl+Shift+K | | Table | Ctrl+Shift+M |
+| | | | Image | Ctrl+Shift+G |
 | | | | Emoji | Ctrl+Shift+E |
 
 - Bold, italic, strikethrough and inline code wrap the selected text; with nothing selected they insert a placeholder that is already selected, ready to type over. Links and images left without a text use the selected text the same way.
 - The shortcuts of buttons with a dropdown open it with its first field focused. Enter submits the link and image forms, and Escape closes the dropdown and goes back to the editor.
 - While the editor has focus, Ctrl+Shift+K and Ctrl+Shift+L replace Monaco's "delete line" and "select all occurrences", and Ctrl+Shift+C / Ctrl+Shift+I replace the browser's DevTools shortcuts (F12 still opens DevTools).
-- Chrome and Edge keep Ctrl+Shift+T for reopening a closed tab, so the table shortcut doesn't reach the page there.
 
 The toolbar tooltips and the *Keyboard Shortcuts* view of the sidebar list them too. The bindings live in `src/constants/shortcuts.ts` (one per toolbar button) and are registered as Monaco actions by `useEditorShortcuts`, so they also appear in the editor's command palette (F1).
 
