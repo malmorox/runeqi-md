@@ -1,3 +1,4 @@
+import { normalizePreviewHref } from "../utils/linkUrl";
 import type { Components, ExtraProps } from "react-markdown";
 import { findAnchorTarget } from "@utils/headingAnchors";
 import PreviewImage from "@components/ui/PreviewImage";
@@ -84,9 +85,7 @@ export const markdownComponents: Components = {
             );
         }
 
-        const url = href && !href.startsWith('http') && !href.startsWith('mailto')
-            ? `https://${href}`
-            : href;
+        const url = normalizePreviewHref(href);
 
         return (
             <a
