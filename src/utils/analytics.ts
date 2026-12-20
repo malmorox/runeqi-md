@@ -9,6 +9,8 @@ export function enableAnalytics(): void {
     if (enabled) return;
     enabled = true;
 
+    if (!MIXPANEL_TOKEN) return;
+
     if (!initialized) {
         mixpanel.init(MIXPANEL_TOKEN, {
             autocapture: true,
@@ -32,6 +34,8 @@ export function enableAnalytics(): void {
 export function disableAnalytics(): void {
     if (!enabled) return;
     enabled = false;
+
+    if (!initialized) return;
 
     mixpanel.stop_session_recording();
     mixpanel.opt_out_tracking();
